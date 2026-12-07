@@ -41,13 +41,19 @@ With a `.sql` file tab active, select its connection from the **Connection dropd
 
 ---
 
-## 4. Running `05_user1_trigger_functions_proc.sql` and `06_user1_report_query_views.sql`
+## 4. Clean Up Existing Users (`00_reset_cleanup.sql`)
+
+Before running the setup scripts, run `00_reset_cleanup.sql` using the **`DBA`** connection to drop any existing users or roles with the same names (`USER1`, `USER2`, `MANAGER_USER`, `MANAGER_ROLE`) and start from a clean state. *(You can ignore any "user/role does not exist" errors if they haven't been created yet.)*
+
+---
+
+## 5. Running `05_user1_trigger_functions_proc.sql` and `06_user1_report_query_views.sql`
 
 For these two files, it is better to run them **one block/statement at a time** (highlight a block and press `Ctrl + Enter` / **Run Statement**) instead of running the entire script at once, so that each report and query output is displayed clearly.
 
 ---
 
-## 5. Running `07_concurrency_blocking_deadlock.sql`
+## 6. Running `07_concurrency_blocking_deadlock.sql`
 
 This file demonstrates blocking and deadlocks across concurrent sessions, so it must be run using **multiple connections at the same time** (`USER1`, `USER2`, and `MANAGER`).
 
