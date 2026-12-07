@@ -41,9 +41,9 @@ BEGIN
                     SELECT m.ItemID , m.Name, SUM (o.Quantity) AS TOTAL_QTY
                     FROM Orders o
                     JOIN MenuItems m ON o.ItemID = m.ItemID
-                    WHERE o.Status < > 'CANCELLED'
+                    WHERE o.Status <> 'CANCELLED'
                     GROUP BY m.ItemID , m.Name
-                    ORDER BY TOTAL_QTY DESC , M . ITEMID ASC
+                    ORDER BY TOTAL_QTY DESC , M.ItemID ASC
                 )
     WHERE ROWNUM = 1;
 
@@ -150,6 +150,13 @@ BEGIN
 END;
 /
 
+-- Menu item doesn't exist
+BEGIN
+    PLACE_ORDER(999, 1, 1);
+    COMMIT;
+END;
+/
+
 SELECT * FROM Orders ORDER BY OrderID;
 
 
@@ -170,6 +177,7 @@ BEGIN
     INSERT INTO Orders_LOG (OrderID, ActionType)
     VALUES (:NEW.OrderID, v_action_type);
 END;
+/
 
 INSERT INTO Orders (ItemID, CustomerID, OrderDate, Quantity, Total, Status)
 VALUES (1, 1, SYSDATE, 2, 25.00, 'PLACED');

@@ -26,7 +26,7 @@ BEGIN
         ELSIF rec.Status = 'CANCELLED' THEN
             v_status_label := 'Cancelled';
         ELSE
-            v_status_label := 'Unkown Status';
+            v_status_label := 'Unknown Status';
         END IF;
         DBMS_OUTPUT.PUT_LINE ('Order Status : ' || v_status_label);
         DBMS_OUTPUT.PUT_LINE ('--------------------------------------------');
